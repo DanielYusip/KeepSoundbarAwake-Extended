@@ -6,6 +6,8 @@ The app plays a short high-frequency tone every few minutes so your soundbar, am
 
 The big difference in this version is the Windows experience. It runs as a tray app, can start with Windows, and can target a specific output device instead of just hoping the default one is the right one.
 
+You also do not have to manage it from the terminal anymore. Once the app is running, you can open the tray icon and change the output device, interval, working hours, startup setting, and play the test tone from there.
+
 ## What this version adds
 
 - Windows tray app with no terminal window staying open
@@ -48,7 +50,7 @@ Once it is running, you can manage it from the tray icon:
 - double-click the tray icon to open the settings window
 - or right-click it and click `Settings...`
 
-From there you can change the output device, interval, working hours, play the test tone, and toggle startup without going back to the terminal.
+From there you can change the output device, interval, working hours, startup setting, and play the test tone without going back to the terminal.
 
 ## Useful commands
 
