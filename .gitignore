@@ -1,0 +1,7 @@
+KeepSoundbarAwake/bin/
+KeepSoundbarAwake/obj/
+dist/
+.vs/
+*.user
+*.suo
+

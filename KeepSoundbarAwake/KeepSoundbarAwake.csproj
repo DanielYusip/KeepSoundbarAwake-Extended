@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net9.0;net9.0-windows</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net9.0'">
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net9.0-windows'">
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="keep-awake-19khz_3s.wav" />
+    <EmbeddedResource Include="keep-awake-1khz_3s.wav" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ManagedBass" Version="3.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <NativeBassLibrary Include="bass_x86.dll" />
+    <NativeBassLibrary Include="bass_x64.dll" />
+    <NativeBassLibrary Include="libbass.dylib" />
+    <NativeBassLibrary Include="libbass_x86_64.so" />
+    <NativeBassLibrary Include="libbass_aarch64.so" />
+  </ItemGroup>
+
+  <Target Name="CopyNativeBassLibrariesToBuildOutput" AfterTargets="Build">
+    <Delete Files="$(OutputPath)bass.dll" />
+    <Copy SourceFiles="@(NativeBassLibrary)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyNativeBassLibrariesToPublishOutput" AfterTargets="Publish">
+    <Delete Files="$(PublishDir)bass.dll" />
+    <Copy SourceFiles="@(NativeBassLibrary)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
