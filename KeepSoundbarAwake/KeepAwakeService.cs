@@ -201,7 +201,9 @@ internal sealed class KeepAwakeService : IDisposable
 
             if (!TryPlayTone(_options.UseTestTone, isScheduledPlayback: true, out string? error))
             {
-                NotifyError(error!);
+                Log(error!);
+                ScheduleNextTone();
+                RaiseStatusChanged();
             }
         }
     }
